@@ -144,6 +144,40 @@ dialog{border:0;border-radius:36px;padding:24px;width:min(94vw,640px);max-height
 <form id="df"><label for="on">Nom du plat</label><input id="on" required maxlength="80" placeholder="Le gratin de papi"><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="om">Minutes</label><input id="om" type="number" min="1" max="300" value="30"></div><div style="flex:1"><label for="op">Prix par personne (€)</label><input id="op" type="number" min="0" max="100" step="0.1" value="2.5"></div></div><label for="og">Ingrédients, un par ligne</label><textarea id="og" rows="4" placeholder="Pâtes&#10;Fromage"></textarea><label for="oe">Recette, une étape par ligne (facultatif)</label><textarea id="oe" rows="4"></textarea><p class="s" style="margin-block:10px">Il entre dans ton livre et peut tomber dans tes menus.</p><button class="go">Ajouter à mon livre</button></form></dialog>
 <div id="toast" role="status" hidden></div>
 
+<style>
+/* Verre liquide */
+:root{--v:linear-gradient(160deg,light-dark(#ffffffd9,#ffffff33),light-dark(#ffffff33,#ffffff08) 34%,light-dark(#ffffff00,#ffffff00) 66%,light-dark(#ffffff99,#ffffff1f));
+--v2:linear-gradient(172deg,#ffffff52,#ffffff12 40%,#ffffff00 60%,#ffffff2e);
+--ve:inset 0 1.5px 1.5px light-dark(#fff,#ffffff66),inset 1.5px 0 2px light-dark(#ffffffb3,#ffffff26),inset 0 -3px 6px light-dark(#ffffffa6,#ffffff1a),0 0 0 1px light-dark(#7a2e5d1c,#ffffff1f);
+--vo:var(--ve),0 14px 32px light-dark(#7a2e5d2b,#0000004d);--vp:var(--ve),0 4px 12px light-dark(#7a2e5d26,#00000047)}
+body{background:linear-gradient(180deg,light-dark(#fff3ee,#1f0a1a) 460px,light-dark(#fbe6ef,#2a0f24) 1300px,light-dark(#fff0dc,#1f0a1a)),var(--bg)}
+.top{background:linear-gradient(165deg,light-dark(#ffc9b0,#7d3560),var(--top) 45%,light-dark(#ffa586,#5a2145))}
+.top::after{background:light-dark(#fff3ee,#1f0a1a)}
+.dish,.note,.set>div,.sh section,.opt,#db .sm{background:var(--v),light-dark(#ffe9e4b3,#4a1f3dcc);box-shadow:var(--vo)}
+.dish:nth-child(3n+2),.set>div:nth-child(3n+2),.opt:nth-child(even){background:var(--v),light-dark(#f9dfecb3,#4a1b42cc)}
+.dish:nth-child(3n),.set>div:nth-child(3n){background:var(--v),light-dark(#ffeecfb3,#4c2a30cc)}
+.skip{background:light-dark(#ffffff59,#ffffff0a)!important;box-shadow:none}
+button:where(:not(.fl button)),.fb{background:var(--v),light-dark(#fbdcd6,#5c2a50);box-shadow:var(--vp)}
+.top button:where(:not(.go)):not([aria-pressed=true]){background:var(--v),light-dark(#ffe3d8,#5c2a50)}
+button.go,button[aria-pressed=true]:not(.hb):not(.fl button){background:var(--v2),var(--red);box-shadow:inset 0 1.5px 1.5px #ffffff80,inset 0 -3px 6px #ffffff38,0 6px 16px light-dark(#7a2e5d52,#00000052)}
+.fl{background:light-dark(#ffffff99,#34132b99);box-shadow:var(--ve)}.fl button{box-shadow:none}
+input:not([type=checkbox]):not([type=range]):not([type=file]),textarea{background:light-dark(#fffdfcd9,#2a0f24cc);border-color:light-dark(#ffffff,#6b3a5b);box-shadow:inset 0 2px 6px light-dark(#7a2e5d33,#00000066)}
+.bar{background:light-dark(#fffaf7b3,#2a0f2499);box-shadow:inset 0 2px 5px light-dark(#7a2e5d40,#00000066),0 1px 0 #ffffff80}.bar i{background:var(--v2),var(--red)}
+/* vrai flou là où quelque chose passe derrière */
+nav>div,.day,.hb,.hc,#toast{-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+nav>div{background:var(--v),light-dark(#ffece6b8,#45193ab8);box-shadow:var(--ve),0 14px 40px light-dark(#3a123045,#00000073)}
+nav a{color:light-dark(#5e3553,#f0d3e2)}nav a[aria-current]{background:var(--v2),var(--red);box-shadow:inset 0 1.5px 1.5px #ffffff80,inset 0 -3px 6px #ffffff33,0 4px 12px #3a123040}
+.day{background:var(--v),light-dark(#fff1ebd1,#3a1230d1);box-shadow:var(--vp)}.day.now{background:var(--v2),light-dark(#7a2e5de6,#ffb08feb)}
+.hb{background:var(--v),light-dark(#fff1ebcc,#3a1230cc)!important}
+.hc{background:var(--v),light-dark(#fff1ebd1,#3a1230d6);box-shadow:var(--vp)}
+.ht{box-shadow:inset 0 0 0 2px #ffffff80,0 18px 44px #3a123038}
+.pic::after{box-shadow:inset 0 2px 2px #ffffffb3,inset 0 0 0 1px #ffffff4d}
+.book{background:var(--v2),var(--red)}
+.sh h3{background:linear-gradient(172deg,#ffffff80,#ffffff00 60%),var(--k0)}.sh section:nth-child(3n+2) h3{background:linear-gradient(172deg,#ffffff80,#ffffff00 60%),var(--k1)}.sh section:nth-child(3n) h3{background:linear-gradient(172deg,#ffffff80,#ffffff00 60%),var(--k2)}
+@media(prefers-color-scheme:dark){.sh h3,.sh section:nth-child(3n+2) h3,.sh section:nth-child(3n) h3{background-image:var(--v2)}}
+dialog{background:light-dark(#fff6f1,#2a0f24);box-shadow:var(--ve),0 30px 80px #0000004d}
+@media(prefers-reduced-transparency:reduce){nav>div,.day,.hb,.hc{background:var(--card)!important;-webkit-backdrop-filter:none;backdrop-filter:none}.day.now{background:var(--red)!important}}
+</style>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>3?w.replace(/[sx]$/,''):w).join(' ');
